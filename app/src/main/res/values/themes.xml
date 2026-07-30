@@ -8,4 +8,6 @@
     <style name="Theme.PlacarJogos" parent="Base.Theme.PlacarJogos" />
 
     <style name="Theme.Hubs_miniaplicacao" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.Atv_miniapps" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

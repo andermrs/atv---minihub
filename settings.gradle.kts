@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "placarJogos"
 include(":app")
 include(":app")
+include(":app")
