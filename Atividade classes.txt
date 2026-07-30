@@ -1,0 +1,100 @@
+import java.sql.Timestamp
+
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+open class Animal(
+    val nome:String
+){
+
+open fun emitirSom(){
+    println("$nome emite som")
+}
+}
+
+
+class Cachorro(nome: String): Animal(nome){
+    override fun emitirSom() {
+        println("$nome faz auaua") }
+}
+
+
+class Papagaio(nome: String): Animal(nome) {
+    override fun emitirSom() {
+        println("$nome faz uaua")
+    }
+}
+
+
+class Gato(nome: String): Animal(nome) {
+    override fun emitirSom() {
+        println("$nome faz miau")
+    }
+}
+
+class Boi(nome: String): Animal(nome) {
+    override fun emitirSom() {
+        println("$nome faz muu")
+    }
+}
+
+
+//-----------------------------------------------------------------------------
+
+open class Post(
+    val id: Int,
+    val autor: String,
+    val timestamp: Long
+){
+    open fun exibirconteudo(){
+        println("$autor em $timestamp")
+    }
+}
+
+class PostTexto(id: Int,autor: String,val conteudo:String): Post (id, autor, System.currentTimeMillis()){
+    override fun exibirconteudo() {
+        println("$conteudo de @$autor em $timestamp")
+    }
+}
+
+class PostImagem(id: Int,autor: String,val caminho:String, val conteudo:String): Post (id, autor, System.currentTimeMillis()){
+    override fun exibirconteudo() {
+        println("$conteudo: $caminho de @$autor em $timestamp")
+    }
+}
+
+class PostVideo(id: Int,autor: String,val caminho:String, val conteudo:String): Post (id, autor, System.currentTimeMillis()){
+    override fun exibirconteudo() {
+        println("$conteudo: $caminho de @$autor em $timestamp")
+    }
+}
+
+
+//------------------------------------------------------------------------------
+
+
+fun main() {
+    val _animal =Animal("Animal")
+    val _cachorro =Cachorro("cachorro")
+    val _papagaio =Papagaio("Papagaio")
+    val _gato =Gato("Gato")
+    val _boi = Boi("Boi")
+
+    val animais = listOf(_cachorro,_gato,_papagaio,_boi)
+    for (animal in animais){
+        animal.emitirSom()
+    }
+//------------------------------------------------------------
+    val feed: List<Post> = listOf(
+        PostTexto(1,"André", "gameplay"),
+        PostImagem(2, "Artur", "https//foto.jpg", "pôr do sol incrivel"),
+        PostVideo(3,"Bernardo","https//video.mp4", "gameplay")
+    )
+    println("----SIMULANDO FEED MOBILE----")
+    feed.forEach{ post ->
+        post.exibirconteudo()
+        println("-------------------------")
+    }
+
+
+
+}

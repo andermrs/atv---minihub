@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.PlacarJogos" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.PlacarJogos" parent="Base.Theme.PlacarJogos" />
+
+    <style name="Theme.Hubs_miniaplicacao" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
